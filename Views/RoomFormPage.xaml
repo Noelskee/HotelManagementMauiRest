@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HotelMAUI.Views.RoomFormPage"
+             BackgroundColor="#f8f9fa">
+    <ScrollView>
+        <StackLayout Padding="16" Spacing="0">
+
+            <!-- ══ PAGE HEADER ══ -->
+            <Frame BackgroundColor="#343a40" CornerRadius="6"
+                   Padding="14,12" HasShadow="False" Margin="0,0,0,14">
+                <StackLayout Orientation="Horizontal" Spacing="10">
+                    <Label x:Name="HeaderIcon" Text="➕" FontSize="20"
+                           VerticalOptions="Center" TextColor="White"/>
+                    <StackLayout Spacing="1" VerticalOptions="Center">
+                        <Label x:Name="HeaderTitle" Text="Add New Room"
+                               FontSize="16" FontAttributes="Bold" TextColor="White"/>
+                        <Label Text="Alemar Budgetel Hotel · Admin Panel"
+                               FontSize="10" TextColor="#adb5bd"/>
+                    </StackLayout>
+                </StackLayout>
+            </Frame>
+
+            <!-- ══ ERROR ALERT ══ -->
+            <Frame x:Name="ErrorFrame" IsVisible="False"
+                   BackgroundColor="#f8d7da" BorderColor="#f5c2c7"
+                   CornerRadius="6" Padding="12,8" Margin="0,0,0,10">
+                <StackLayout Orientation="Horizontal" Spacing="8">
+                    <Label Text="⚠" TextColor="#842029" FontSize="14"
+                           VerticalOptions="Center"/>
+                    <Label x:Name="ErrorLabel" TextColor="#842029"
+                           FontSize="13" VerticalOptions="Center"/>
+                </StackLayout>
+            </Frame>
+
+            <!-- ══ CARD: Basic Info ══ -->
+            <Frame BackgroundColor="White" CornerRadius="6"
+                   Padding="14" HasShadow="True" Margin="0,0,0,10">
+                <StackLayout Spacing="10">
+                    <Label Text="Room Details"
+                           FontSize="13" FontAttributes="Bold"
+                           TextColor="#343a40"/>
+                    <BoxView HeightRequest="1" Color="#dee2e6"/>
+
+                    <!-- Room Number -->
+                    <StackLayout Spacing="4">
+                        <Label Text="Room Number *" FontSize="12"
+                               FontAttributes="Bold" TextColor="#495057"/>
+                        <Frame BorderColor="#ced4da" CornerRadius="4"
+                               Padding="8,0" HasShadow="False" BackgroundColor="White">
+                            <Entry x:Name="RoomNumberEntry"
+                                   Placeholder="e.g. 101"
+                                   PlaceholderColor="#adb5bd"
+                                   BackgroundColor="Transparent"/>
+                        </Frame>
+                    </StackLayout>
+
+                    <!-- Floor + Capacity -->
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <StackLayout Grid.Column="0" Spacing="4">
+                            <Label Text="Floor *" FontSize="12"
+                                   FontAttributes="Bold" TextColor="#495057"/>
+                            <Frame BorderColor="#ced4da" CornerRadius="4"
+                                   Padding="8,0" HasShadow="False" BackgroundColor="White">
+                                <Entry x:Name="FloorEntry" Placeholder="1"
+                                       Keyboard="Numeric"
+                                       PlaceholderColor="#adb5bd"
+                                       BackgroundColor="Transparent"/>
+                            </Frame>
+                        </StackLayout>
+                        <StackLayout Grid.Column="1" Spacing="4">
+                            <Label Text="Capacity (pax) *" FontSize="12"
+                                   FontAttributes="Bold" TextColor="#495057"/>
+                            <Frame BorderColor="#ced4da" CornerRadius="4"
+                                   Padding="8,0" HasShadow="False" BackgroundColor="White">
+                                <Entry x:Name="CapacityEntry" Placeholder="2"
+                                       Keyboard="Numeric"
+                                       PlaceholderColor="#adb5bd"
+                                       BackgroundColor="Transparent"/>
+                            </Frame>
+                        </StackLayout>
+                    </Grid>
+
+                    <!-- Type + Status -->
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <StackLayout Grid.Column="0" Spacing="4">
+                            <Label Text="Room Type *" FontSize="12"
+                                   FontAttributes="Bold" TextColor="#495057"/>
+                            <Frame BorderColor="#ced4da" CornerRadius="4"
+                                   Padding="4,0" HasShadow="False" BackgroundColor="White">
+                                <Picker x:Name="TypePicker"
+                                        BackgroundColor="Transparent"/>
+                            </Frame>
+                        </StackLayout>
+                        <StackLayout Grid.Column="1" Spacing="4">
+                            <Label Text="Status *" FontSize="12"
+                                   FontAttributes="Bold" TextColor="#495057"/>
+                            <Frame BorderColor="#ced4da" CornerRadius="4"
+                                   Padding="4,0" HasShadow="False" BackgroundColor="White">
+                                <Picker x:Name="StatusPicker"
+                                        BackgroundColor="Transparent"/>
+                            </Frame>
+                        </StackLayout>
+                    </Grid>
+
+                    <!-- Description -->
+                    <StackLayout Spacing="4">
+                        <Label Text="Description" FontSize="12"
+                               FontAttributes="Bold" TextColor="#495057"/>
+                        <Frame BorderColor="#ced4da" CornerRadius="4"
+                               Padding="8,4" HasShadow="False" BackgroundColor="White">
+                            <Editor x:Name="DescriptionEditor"
+                                    Placeholder="Room amenities, features, notes..."
+                                    PlaceholderColor="#adb5bd"
+                                    HeightRequest="70"
+                                    BackgroundColor="Transparent"/>
+                        </Frame>
+                    </StackLayout>
+                </StackLayout>
+            </Frame>
+
+            <!-- ══ CARD: Pricing ══ -->
+            <Frame BackgroundColor="White" CornerRadius="6"
+                   Padding="14" HasShadow="True" Margin="0,0,0,14">
+                <StackLayout Spacing="10">
+                    <StackLayout Orientation="Horizontal" Spacing="8">
+                        <Label Text="💰" FontSize="16" VerticalOptions="Center"/>
+                        <Label Text="Pricing (₱)" FontSize="13"
+                               FontAttributes="Bold" TextColor="#343a40"
+                               VerticalOptions="Center"/>
+                    </StackLayout>
+                    <BoxView HeightRequest="1" Color="#dee2e6"/>
+
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                        <!-- 3 Hours -->
+                        <StackLayout Grid.Column="0" Spacing="4">
+                            <Label Text="3-Hour Price *" FontSize="12"
+                                   FontAttributes="Bold" TextColor="#495057"/>
+                            <Frame BorderColor="#ced4da" CornerRadius="4"
+                                   Padding="8,0" HasShadow="False" BackgroundColor="White">
+                                <Entry x:Name="Price3Entry" Placeholder="350"
+                                       Keyboard="Numeric"
+                                       PlaceholderColor="#adb5bd"
+                                       BackgroundColor="Transparent"/>
+                            </Frame>
+                        </StackLayout>
+                        <!-- 12 Hours -->
+                        <StackLayout Grid.Column="1" Spacing="4">
+                            <Label Text="12-Hour Price *" FontSize="12"
+                                   FontAttributes="Bold" TextColor="#495057"/>
+                            <Frame BorderColor="#ced4da" CornerRadius="4"
+                                   Padding="8,0" HasShadow="False" BackgroundColor="White">
+                                <Entry x:Name="Price12Entry" Placeholder="700"
+                                       Keyboard="Numeric"
+                                       PlaceholderColor="#adb5bd"
+                                       BackgroundColor="Transparent"/>
+                            </Frame>
+                        </StackLayout>
+                        <!-- 24 Hours -->
+                        <StackLayout Grid.Column="2" Spacing="4">
+                            <Label Text="24-Hour Price *" FontSize="12"
+                                   FontAttributes="Bold" TextColor="#495057"/>
+                            <Frame BorderColor="#ced4da" CornerRadius="4"
+                                   Padding="8,0" HasShadow="False" BackgroundColor="White">
+                                <Entry x:Name="Price24Entry" Placeholder="1000"
+                                       Keyboard="Numeric"
+                                       PlaceholderColor="#adb5bd"
+                                       BackgroundColor="Transparent"/>
+                            </Frame>
+                        </StackLayout>
+                    </Grid>
+                </StackLayout>
+            </Frame>
+
+            <!-- ══ SAVE BUTTON (Bootstrap primary style) ══ -->
+            <Button x:Name="SaveButton"
+                    Text="💾 Save Room"
+                    Clicked="OnSaveClicked"
+                    BackgroundColor="#0d6efd"
+                    TextColor="White"
+                    CornerRadius="6"
+                    FontAttributes="Bold"
+                    FontSize="15"
+                    HeightRequest="50"
+                    Margin="0,0,0,8"/>
+
+            <Button Text="✕ Cancel"
+                    Clicked="OnCancelClicked"
+                    BackgroundColor="Transparent"
+                    BorderColor="#6c757d" BorderWidth="1"
+                    TextColor="#6c757d"
+                    CornerRadius="6"
+                    FontSize="14"
+                    HeightRequest="46"
+                    Margin="0,0,0,20"/>
+
+            <ActivityIndicator x:Name="Loader"
+                               IsVisible="False" IsRunning="False"
+                               Color="#0d6efd"
+                               HorizontalOptions="Center"/>
+        </StackLayout>
+    </ScrollView>
+</ContentPage>
